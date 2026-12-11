@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{name}} | {{propertyType}} para alugar em {{city}}</title>
+  <title>{{name}} | {{listingTitle}}</title>
   <meta name="description" content="{{metaDescription}}">
-  <link rel="canonical" href="https://{{dns}}/imoveis/alugar/{{citySlug}}/{{propertyTypeSlug}}/index.html">
+  <link rel="canonical" href="{{canonicalUrl}}">
   <link rel="icon" type="image/x-icon" href="/{{faviconFileName}}">
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="{{stylePath}}">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
     (function (w, d, s, l, i) {
@@ -20,10 +20,10 @@
           'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
     })(window, document, 'script', 'dataLayer', '{{gtm}}');
   </script>
-  <script src="../main.js" defer></script>
+  <script src="{{scriptPath}}" defer></script>
 </head>
 
-<body data-property-type="{{propertyType}}">
+<body data-property-type="{{propertyTypeValue}}">
   <noscript>
     <iframe src="https://www.googletagmanager.com/ns.html?id={{gtm}}" height="0" width="0" style="display:none;visibility:hidden"></iframe>
   </noscript>
@@ -53,7 +53,7 @@
             <span>Imóvel</span>
           </label>
           <select name="type_property" id="type_property" onchange="handlePropertyTypeSearchChange(this)">
-            <option value="" disabled selected hidden>Selecione</option>
+            <option value="all">Todos</option>
             <optgroup label="Residencial">
               <option value="Apartamento">Apartamento</option>
               <option value="Casa">Casa</option>
@@ -79,7 +79,7 @@
 
     <section class="search_result" id="search_result">
       <header>
-        <h1>{{propertyType}} para alugar <br> em {{city}}</h1>
+        <h1>{{listingTitle}}</h1>
         <button type="button" onclick="openRegisterDemandDialog()">Quero ser avisado</button>
       </header>
       <div class="property_list" id="item"></div>
@@ -192,6 +192,42 @@
           </label>
           <input type="tel" id="whatsapp_demand_search_empty" name="whatsapp_demand_search_empty" required pattern="\d{10,11}" oninput="maskPhone(this)">
         </fieldset>
+        <fieldset id="demand_property_type_fieldset_demand_search_empty" class="hidden">
+          <label for="demand_type_demand_search_empty">{{iconHome}}<span>Tipo de imóvel</span></label>
+          <select id="demand_type_demand_search_empty" required onchange="handleDemandPropertyTypeChange('demand_search_empty')">
+            <option value="" disabled selected hidden>Selecione</option>
+            <option value="Apartamento">Apartamento</option>
+            <option value="Casa">Casa</option>
+            <option value="Kitnet">Kitnet</option>
+            <option value="Lote">Lote</option>
+            <option value="Sala">Sala</option>
+            <option value="Loja">Loja</option>
+            <option value="Galpão">Galpão</option>
+            <option value="Chácara">Chácara</option>
+            <option value="Sítio">Sítio</option>
+            <option value="Fazenda">Fazenda</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label for="rooms_demand_search_empty">{{iconDetail}}<span>Quartos</span></label>
+          <select id="rooms_demand_search_empty" required>
+            <option value="0" selected>Tanto faz</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">+4</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label for="garage_spaces_demand_search_empty">{{iconDetail}}<span>Garagens</span></label>
+          <select id="garage_spaces_demand_search_empty" required>
+            <option value="0" selected>Tanto faz</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">+4</option>
+          </select>
+        </fieldset>
         <fieldset>
           <label for="value_range_demand_search_empty">
             {{iconDollar}}
@@ -236,6 +272,42 @@
             <span>WhatsApp</span>
           </label>
           <input type="tel" id="whatsapp_demand_all" name="whatsapp_demand_all" required pattern="\d{10,11}" oninput="maskPhone(this)">
+        </fieldset>
+        <fieldset id="demand_property_type_fieldset_demand_all" class="hidden">
+          <label for="demand_type_demand_all">{{iconHome}}<span>Tipo de imóvel</span></label>
+          <select id="demand_type_demand_all" required onchange="handleDemandPropertyTypeChange('demand_all')">
+            <option value="" disabled selected hidden>Selecione</option>
+            <option value="Apartamento">Apartamento</option>
+            <option value="Casa">Casa</option>
+            <option value="Kitnet">Kitnet</option>
+            <option value="Lote">Lote</option>
+            <option value="Sala">Sala</option>
+            <option value="Loja">Loja</option>
+            <option value="Galpão">Galpão</option>
+            <option value="Chácara">Chácara</option>
+            <option value="Sítio">Sítio</option>
+            <option value="Fazenda">Fazenda</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label for="rooms_demand_all">{{iconDetail}}<span>Quartos</span></label>
+          <select id="rooms_demand_all" required>
+            <option value="0" selected>Tanto faz</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">+4</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label for="garage_spaces_demand_all">{{iconDetail}}<span>Garagens</span></label>
+          <select id="garage_spaces_demand_all" required>
+            <option value="0" selected>Tanto faz</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">+4</option>
+          </select>
         </fieldset>
         <fieldset>
           <label for="value_range_demand_all">
